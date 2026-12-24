@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b36">
+<title>All-in-one Gaming | Cricket</title>
+<style>
+:root{--navy:#071b36;--blue:#1264d8;--cyan:#55d6ff;--green:#19a66a;--ink:#14243a;--muted:#68788d;--paper:#f3f7fc;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(125deg,#071b36,#104b91);color:white;padding:18px max(18px,calc((100% - 1000px)/2));position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #061a3333}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand h1{font-size:19px;margin:0;letter-spacing:.5px}.brand small{color:#b9d9ff}.ball-icon{font-size:26px}
+nav{display:flex;gap:8px;overflow:auto;margin-top:15px}nav button{border:1px solid #ffffff40;background:#ffffff12;color:#fff;padding:9px 14px;border-radius:22px;white-space:nowrap;font-weight:650}nav button.active{background:white;color:#104b91}
+main{max-width:1000px;margin:auto;padding:18px}.page{display:none}.page.active{display:block}
+.hero{background:linear-gradient(120deg,#09254aee,#1264d8dd),radial-gradient(circle at 80% 20%,#55d6ff,transparent 40%);color:white;border-radius:24px;padding:26px 22px;min-height:220px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;position:relative}
+.hero:after{content:"🏏";font-size:130px;position:absolute;right:10px;bottom:-18px;opacity:.23;transform:rotate(-18deg)}
+.hero h2{font-size:clamp(28px,6vw,46px);line-height:1.05;margin:0 0 10px;max-width:570px}.hero p{color:#d9eaff;max-width:500px;margin:0 0 20px;line-height:1.5}
+button{cursor:pointer;font:inherit}.primary{border:0;background:var(--cyan);color:#06264a;font-weight:800;padding:12px 18px;border-radius:12px;width:max-content}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px}.section-title h2{font-size:20px;margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card,.panel{background:white;border:1px solid #e2eaf4;border-radius:17px;padding:16px;box-shadow:0 5px 18px #18365b0a}.card .emoji{font-size:30px}.card h3{margin:8px 0 4px;font-size:16px}.muted{color:var(--muted);font-size:13px}
+.game-layout{display:grid;grid-template-columns:1fr 1fr;gap:14px}.scoreboard{background:linear-gradient(135deg,#08264b,#1264d8);color:white;border-radius:20px;padding:20px;text-align:center}.score{font-size:48px;font-weight:850;line-height:1.1;font-variant-numeric:tabular-nums}.scoreboard .muted{color:#c8e0ff}.stats{display:flex;justify-content:center;gap:26px;margin-top:12px}.stats strong{display:block;font-size:19px}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}.shot{border:0;background:#eaf3ff;color:#104b91;border-radius:13px;padding:15px 5px;font-weight:800;font-size:18px}.shot:active{transform:scale(.97)}.shot.wicket{background:#ffe9e9;color:#b42318}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.field{width:100%;padding:12px;border:1px solid #d4dfec;border-radius:11px;background:#fff;color:var(--ink);font:inherit}
+select.field{max-width:180px}.action{border:0;border-radius:11px;background:var(--blue);color:white;padding:11px 15px;font-weight:750}.secondary{background:#eaf1fa;color:#17416f}.over-balls{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.ball{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#edf3fa;font-size:12px;font-weight:800}.ball.boundary{background:#d9f7eb;color:#087447}.ball.out{background:#ffe3e3;color:#b42318}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 8px;border-bottom:1px solid #e9eef5;font-size:14px}th{color:var(--muted);font-size:12px;text-transform:uppercase}
+.notice{background:#fff8df;border:1px solid #f2df9d;padding:12px;border-radius:12px;color:#6c5510;font-size:13px;margin-top:14px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 10px}
+@media(max-width:650px){main{padding:14px}.cards{grid-template-columns:repeat(2,1fr)}.game-layout{grid-template-columns:1fr}.hero{min-height:210px}.hero:after{font-size:100px}.score{font-size:42px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div><h1>🏏 ALL-IN-ONE GAMING</h1><small>Your Cricket. Your Game.</small></div><div class="ball-icon">🎮</div></div>
+ <nav aria-label="Main navigation">
+  <button class="active" data-page="home">Home</button><button data-page="game">Play Cricket</button><button data-page="scoreboard">Scoreboard</button><button data-page="leaderboard">Leaderboard</button>
+ </nav>
+</header>
+<main>
+<section id="home" class="page active">
+ <div class="hero"><h2>Step onto the pitch.</h2><p>Play a quick cricket innings, build your score and see how you rank on this device.</p><button class="primary" onclick="showPage('game')">▶ Play Now</button></div>
+ <div class="section-title"><h2>Game modes</h2><span class="muted">Choose your match</span></div>
+ <div class="cards">
+  <div class="card"><div class="emoji">🏏</div><h3>Quick Cricket</h3><div class="muted">Play a 2-over match.</div></div>
+  <div class="card"><div class="emoji">🔥</div><h3>Challenge</h3><div class="muted">Try 5 or 10 overs.</div></div>
+  <div class="card"><div class="emoji">🏆</div><h3>Top Scores</h3><div class="muted">Check your leaderboard.</div></div>
+ </div>
+ <div class="notice">This is a free practice game. Scores are saved only in this browser on this device.</div>
+</section>
+
+<section id="game" class="page">
+ <div class="section-title"><h2>🏏 Play Cricket</h2><span class="muted">Batting innings</span></div>
+ <div class="panel" style="margin-bottom:14px">
+  <div class="row"><label style="flex:1;min-width:150px">Player name<input id="playerName" class="field" maxlength="18" placeholder="Enter your name" value="Player"></label>
+  <label>Overs<select id="overs" class="field"><option value="2">2 overs</option><option value="5">5 overs</option><option value="10">10 overs</option></select></label>
+  <button class="action" onclick="startMatch()">New Match</button></div>
+ </div>
+ <div class="game-layout">
+  <div>
+   <div class="scoreboard"><div class="muted">YOUR TEAM</div><div class="score" id="score">0/0</div><div id="overText">0.0 overs</div><div class="stats"><div><strong id="runRate">0.00</strong><span class="muted">Run rate</span></div><div><strong id="ballsLeft">12</strong><span class="muted">Balls left</span></div></div></div>
+   <div class="panel" style="margin-top:14px"><strong>Ball-by-ball</strong><div id="ballHistory" class="over-balls"><span class="muted">Your innings has not started.</span></div></div>
+  </div>
+  <div class="panel"><h3 style="margin-top:0">Choose your shot</h3><p class="muted">Tap a shot. Each ball has a chance of runs or a wicket.</p>
+   <div class="controls">
+    <button class="shot" onclick="playBall('defend')">🛡️<br><small>Defend</small></button>
+    <button class="shot" onclick="playBall('normal')">🏏<br><small>Normal</small></button>
+    <button class="shot" onclick="playBall('power')">💥<br><small>Power</small></button>
+   </div>
+   <p class="muted" style="margin-top:13px">Defend = safer, Power = bigger hits but more risk.</p>
+   <button class="action secondary" style="width:100%;margin-top:8px" onclick="finishMatch()">End innings & save score</button>
+   <div id="gameMessage" class="notice" aria-live="polite">Ready when you are. Start with any shot!</div>
+  </div>
+ </div>
+</section>
+
+<section id="scoreboard" class="page">
+ <div class="section-title"><h2>📊 Scoreboard</h2><button class="action secondary" onclick="showPage('game')">Back to game</button></div>
+ <div class="panel">
+  <div class="scoreboard"><div class="muted">LATEST INNINGS</div><div class="score" id="boardScore">0/0</div><div id="boardOvers">0.0 overs</div></div>
+  <div class="stats" style="justify-content:space-around;color:var(--ink)"><div><strong id="boardPlayer">—</strong><span class="muted">Player</span></div><div><strong id="boardRate">0.00</strong><span class="muted">Run rate</span></div><div><strong id="boardBalls">0</strong><span class="muted">Balls</span></div></div>
+ </div>
+ <div class="section-title"><h2>Recent results</h2></div><div class="panel"><div id="recentResults" class="muted">No completed matches yet.</div></div>
+</section>
+
+<section id="leaderboard" class="page">
+ <div class="section-title"><h2>🏆 Leaderboard</h2><button class="action secondary" onclick="clearScores()">Clear scores</button></div>
+ <div class="panel"><p class="muted">Best scores saved on this browser.</p><table><thead><tr><th>Rank</th><th>Player</th><th>Score</th><th>Overs</th></tr></thead><tbody id="leaderRows"><tr><td colspan="4" class="muted">No scores yet. Play a match!</td></tr></tbody></table></div>
+ <div class="notice">The leaderboard is local to this device. It is not an online global ranking.</div>
+</section>
+</main>
+<footer>© All-in-one Gaming · Cricket practice game</footer>
+<script>
+let runs=0,wickets=0,balls=0,history=[],matchOver=false,matchSaved=false,lastResult=null;
+const $=id=>document.getElementById(id);
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='scoreboard')renderBoard();if(id==='leaderboard')renderLeaderboard();window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function limit(){return Number($('overs').value)*6}
+function startMatch(){runs=0;wickets=0;balls=0;history=[];matchOver=false;matchSaved=false;$('gameMessage').textContent='New innings started. Good luck!';renderGame();showPage('game')}
+function playBall(style){
+ if(matchOver){$('gameMessage').textContent='Innings finished. Start a new match to play again.';return}
+ let wicketChance=style==='power'?.20:style==='normal'?.09:.025;
+ let r=Math.random(),outcome;
+ if(r<wicketChance){wickets++;outcome='W'}
+ else {
+  let choices=style==='power'?[0,1,2,4,6,6,4]:style==='defend'?[0,0,1,1,2,0,3]:[0,1,1,2,3,4,4,6];
+  outcome=choices[Math.floor(Math.random()*choices.length)];runs+=outcome;
+ }
+ balls++;history.push(outcome);
+ if(balls>=limit()||wickets>=10){matchOver=true;$('gameMessage').textContent='Innings complete! Final score: '+runs+'/'+wickets+'. Save your score below.'}
+ else $('gameMessage').textContent=outcome==='W'?'Wicket! Try again.':outcome+' run'+(outcome===1?'':'s')+' scored!';
+ renderGame();renderBoard();
+}
+function renderGame(){
+ $('score').textContent=runs+'/'+wickets;$('overText').textContent=Math.floor(balls/6)+'.'+balls%6+' overs';
+ $('runRate').textContent=balls?(runs/(balls/6)).toFixed(2):'0.00';$('ballsLeft').textContent=Math.max(0,limit()-balls);
+ $('ballHistory').innerHTML=history.length?history.slice(-18).map(x=>'<span class="ball '+(x==='W'?'out':(x==='4'||x==='6'?'boundary':''))+'">'+x+'</span>').join(''):'<span class="muted">Your innings has not started.</span>';
+}
+function finishMatch(){
+ if(!balls){$('gameMessage').textContent='Play at least one ball before saving.';return}
+ matchOver=true;
+ if(!matchSaved){let entry={name:($('playerName').value.trim()||'Player').slice(0,18),score:runs,wickets,overs:$('overs').value,balls,date:new Date().toISOString()};let all=JSON.parse(localStorage.getItem('aioCricketScores')||'[]');all.push(entry);all.sort((a,b)=>b.score-a.score||a.balls-b.balls);localStorage.setItem('aioCricketScores',JSON.stringify(all.slice(0,50)));matchSaved=true;lastResult=entry;$('gameMessage').textContent='Score saved! '+entry.name+': '+runs+'/'+wickets;}
+ renderGame();renderBoard();renderLeaderboard();
+}
+function saved(){return JSON.parse(localStorage.getItem('aioCricketScores')||'[]')}
+function renderBoard(){
+ $('boardScore').textContent=runs+'/'+wickets;$('boardOvers').textContent=Math.floor(balls/6)+'.'+balls%6+' overs';
+ $('boardPlayer').textContent=$('playerName').value.trim()||'Player';$('boardRate').textContent=balls?(runs/(balls/6)).toFixed(2):'0.00';$('boardBalls').textContent=balls;
+ let all=saved();$('recentResults').innerHTML=all.length?all.slice(0,5).map(x=>'<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #e9eef5"><span>'+escapeHtml(x.name)+'</span><strong>'+x.score+'/'+x.wickets+'</strong></div>').join(''):'No completed matches yet.';
+}
+function renderLeaderboard(){let all=saved();$('leaderRows').innerHTML=all.length?all.slice(0,20).map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+escapeHtml(x.name)+'</td><td><strong>'+x.score+'/'+x.wickets+'</strong></td><td>'+x.overs+'</td></tr>').join(''):'<tr><td colspan="4" class="muted">No scores yet. Play a match!</td></tr>'}
+function clearScores(){if(confirm('Clear all saved scores on this device?')){localStorage.removeItem('aioCricketScores');renderLeaderboard();renderBoard()}}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+renderGame();renderBoard();renderLeaderboard();
+</script>
+</body>
+</html>
